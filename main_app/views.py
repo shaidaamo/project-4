@@ -47,4 +47,9 @@ class PlantsListView(ListView):
     context_object_name = 'plants'
     def get_queryset(self):
         return Plant.objects.filter(owner=self.request.user)
+class PlantDetailView(DetailView):
+    model = Plant
+    template_name = 'plant_details.html'
+    context_object_name = 'plant'
+    pk_url_kwarg = 'plant_id'    
     
