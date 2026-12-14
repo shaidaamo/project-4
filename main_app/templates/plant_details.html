@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Plant Details</h1>
+
+    <p>Name: {{plant.name}} </p>
+    {% if plant.photo %}
+        <img src="{{ plant.photo.url }}" width="200">
+    {% endif %}
+    <p>species: {{plant.species}}</p>
+    <p>date added:  {{plant.date_added}}</p>
+
+    {% if plant.notes %}
+    <p>notes: {{plant.notes}}</p>
+    {% endif %}
+    
+    <a href="/plants/{{plant.id}}/edit">Edit plant</a>
+
+    <form action="/plants/{{plant.id}}/delete">
+        {% csrf_token %}
+        <button>Delete plant</button>
+    </form>
+
+{% endblock content %}
