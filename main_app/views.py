@@ -37,6 +37,14 @@ class PlantCreate(LoginRequiredMixin, CreateView):
     form_class = PlantForm
     success_url = "/plants"
 
-    def form_valid(self, form):
+    def form_user(self, form):
         form.instance.owner = self.request.user
-        return super().form_valid(form)
+        return super().form_user(form)
+    
+class PlantsListView(ListView):
+    model=Plant
+    template_name='plants_list.html'
+    context_object_name = 'plants'
+    def get_user(self):
+        return Plant.objects.filter(owner=self.request.user)
+    
