@@ -7,5 +7,7 @@ urlpatterns = [
     path('signup/', views.signup),
     path('dashboard/', views.dashboard),
 
+
     path('plants/create/', views.PlantCreate.as_view()),
+    path('plants/', views.PlantsListView.as_view()),
 ]

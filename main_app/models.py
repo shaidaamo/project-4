@@ -6,6 +6,7 @@ User = get_user_model()
 class Plant(models.Model):
     name = models.CharField(max_length=80)
     species = models.CharField(max_length=80, blank=True)
+    photo = models.ImageField(upload_to="plants/", blank=True)
     date_added = models.DateField()
     notes = models.TextField(blank=True)
     owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="plants")
