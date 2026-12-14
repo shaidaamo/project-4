@@ -17,7 +17,7 @@
     
     <a href="/plants/{{plant.id}}/edit">Edit plant</a>
 
-    <form action="/plants/{{plant.id}}/delete">
+    <form method="post" action="/plants/{{plant.id}}/delete/">
         {% csrf_token %}
         <button>Delete plant</button>
     </form>

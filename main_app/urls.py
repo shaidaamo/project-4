@@ -11,4 +11,6 @@ urlpatterns = [
     path('plants/create/', views.PlantCreate.as_view()),
     path('plants/', views.PlantsListView.as_view()),
     path('plants/<int:plant_id>', views.PlantDetailView.as_view()),
+    path('plants/<int:plant_id>/edit/', views.PlantUpdateView.as_view()),
+    path('plants/<int:plant_id>/delete/', views.PlantDeleteView.as_view()),
 ]

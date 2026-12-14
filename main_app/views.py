@@ -52,4 +52,14 @@ class PlantDetailView(DetailView):
     template_name = 'plant_details.html'
     context_object_name = 'plant'
     pk_url_kwarg = 'plant_id'    
-    
+class PlantUpdateView(UpdateView):
+    model = Plant
+    template_name = 'plant_form.html'
+    form_class = PlantForm
+    success_url = "/plants/"
+    pk_url_kwarg = 'plant_id' 
+
+class PlantDeleteView(DeleteView):
+    model= Plant
+    success_url='/plants/'
+    pk_url_kwarg='plant_id'    
