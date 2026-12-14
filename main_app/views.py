@@ -2,7 +2,10 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Plant, Reminder, CareLog
+from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from .forms import PlantForm
 
 def home(request):
     return render(request, 'home.html')
@@ -28,3 +31,12 @@ def signup(request):
 def dashboard(request):
     return render(request, 'dashboard.html')
 
+class PlantCreate(LoginRequiredMixin, CreateView):
+    model = Plant
+    template_name = 'plant_form.html'
+    form_class = PlantForm
+    success_url = "/plants"
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
