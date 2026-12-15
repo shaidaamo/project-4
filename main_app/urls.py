@@ -20,4 +20,6 @@ urlpatterns = [
     path('plants/<int:plant_id>/reminders/create/', views.reminder_create),
     path('plants/<int:plant_id>/reminders/', views.reminder_list),
     path('plants/<int:plant_id>/reminders/<int:reminder_id>/complete/', views.reminder_complete),
+    path('plants/<int:plant_id>/reminders/<int:reminder_id>/edit/', views.reminder_update),
+    path('plants/<int:plant_id>/reminders/<int:reminder_id>/delete/', views.delete_reminder),
 ]

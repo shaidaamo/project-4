@@ -122,3 +122,18 @@ def reminder_complete(request, plant_id, reminder_id):
         reminder.is_completed = True
         reminder.save()
     return redirect(f'/plants/{plant_id}/reminders/')
+@login_required
+def reminder_update(request, plant_id, reminder_id):
+    reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
+    if request.method == 'POST':
+        form = ReminderForm(request.POST, instance=reminder)  
+        if form.is_valid(): 
+            reminder = form.save()  
+            return redirect(f'/plants/{plant_id}/reminders/')
+    form = ReminderForm(instance=reminder)  
+    return render(request, 'reminder_form.html', {'form': form})
+@login_required
+def delete_reminder(request, plant_id, reminder_id):
+    reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
+    reminder.delete()
+    return redirect(f'/plants/{plant_id}/reminders/')
