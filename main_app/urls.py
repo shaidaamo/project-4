@@ -17,4 +17,5 @@ urlpatterns = [
     path('plants/<int:plant_id>/logs/', views.carelog_list),
     path('plants/<int:plant_id>/logs/<int:log_id>/edit', views.carelog_update),
     path('plants/<int:plant_id>/logs/<int:log_id>/delete/', views.delete_carelog),
+    path('plants/<int:plant_id>/reminders/', views.reminder_create),
 ]

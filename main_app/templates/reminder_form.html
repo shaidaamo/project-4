@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% if form.instance.id %}
+    <h1>Edit Reminder</h1>
+    {% else %}
+    <h1>Create Reminder</h1>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{form}}
+
+        {% if form.instance.id %}
+            <button>Edit Reminder</button>
+        {% else %}
+            <button>Create Reminder</button>
+        {% endif %}
+    </form>
+{% endblock content %}
