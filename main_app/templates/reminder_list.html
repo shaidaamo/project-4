@@ -2,8 +2,9 @@
 
 {% block content %}
     <h1>Reminders</h1>
+     <a href="/plants/{{plant.id}}/reminders/create/">Add reminder</a>
     <h2>{{plant.name}}</h2>
-
+    
     {% for one_reminder in reminder %}
         <p>Care type: {{one_reminder.get_rem_care_type_display}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
@@ -28,5 +29,5 @@
         <p>No reminders yet</p>
     {% endfor %}
 
-    <a href="/plants/{{plant.id}}/reminders/create/">Add reminder</a>
+   
 {% endblock content %}

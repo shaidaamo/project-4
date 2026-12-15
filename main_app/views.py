@@ -137,3 +137,7 @@ def delete_reminder(request, plant_id, reminder_id):
     reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
     reminder.delete()
     return redirect(f'/plants/{plant_id}/reminders/')
+@login_required
+def upcoming_reminders(request):
+    reminder = Reminder.objects.filter(plant_rem__owner=request.user,is_completed=False).order_by('rem_date')
+    return render(request, 'upcoming_reminders.html', {'reminder': reminder})

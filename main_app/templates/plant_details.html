@@ -16,6 +16,7 @@
     {% endif %}
     <a href="/plants/{{plant.id}}/logs">CareLogs</a>
     <a href="/plants/{{plant.id}}/edit">Edit plant</a>
+    <a href="/plants/{{plant.id}}/reminders">Reminders</a>
 
     <form method="post" action="/plants/{{plant.id}}/delete/">
         {% csrf_token %}
