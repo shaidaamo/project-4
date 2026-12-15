@@ -1,7 +1,7 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render,get_object_or_404
+from django.shortcuts import redirect, render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Plant, Reminder, CareLog
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
@@ -67,19 +67,18 @@ class PlantDeleteView(LoginRequiredMixin,DeleteView):
 
 @login_required
 def carelog_create(request, plant_id):
-    plant = get_object_or_404(Plant, pk=plant_id, owner=request.user)
+    plant = Plant.objects.get(id=plant_id, owner=request.user)  
     if request.method == 'POST':
-        form = CareLogForm(request.POST)
-        if form.is_valid():
-            carelog = form.save(commit=False)
-            carelog.plant_name = plant
-            carelog.save()
+        form = CareLogForm(request.POST)  
+        if form.is_valid():  
+            carelog = form.save(commit=False)  
+            carelog.plant_name = plant  
+            carelog.save() 
             return redirect('/plants')
     form = CareLogForm()
     return render(request, 'carelog_form.html', {'form': form})
-class CareLogListView(LoginRequiredMixin,ListView):
-    model=CareLog
-    template_name='Carelog_list.html'
-    context_object_name = 'carelog'
-    def get_queryset(self):
-        return CareLog.objects.filter(plant_name__owner=self.request.user)
+@login_required
+def carelog_list(request, plant_id):
+    plant = Plant.objects.get(id=plant_id, owner=request.user)  
+    carelog = plant.care_logs.all()
+    return render(request, 'carelog_list.html', {'plant': plant, 'carelog': carelog})
