@@ -5,7 +5,7 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Plant, Reminder, CareLog
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
-from .forms import PlantForm,CareLogForm
+from .forms import PlantForm,CareLogForm, ReminderForm
 
 def home(request):
     return render(request, 'home.html')
@@ -92,7 +92,22 @@ def carelog_update(request, plant_id, log_id):
             return redirect(f'/plants/{plant_id}/logs/')
     form = CareLogForm(instance=carelog)  
     return render(request, 'carelog_form.html', {'form': form})
+@login_required
 def delete_carelog(request, plant_id, log_id):
     carelog = CareLog.objects.get(id=log_id, plant_name_id=plant_id, plant_name__owner=request.user)
     carelog.delete()
     return redirect(f'/plants/{plant_id}/logs/')
+
+@login_required
+def reminder_create(request, plant_id):
+    plant = Plant.objects.get(id=plant_id, owner=request.user)  
+    if request.method == 'POST':
+        form = ReminderForm(request.POST)  
+        if form.is_valid():  
+            reminder = form.save(commit=False)  
+            reminder.plant_rem = plant  
+            reminder.save() 
+            return redirect('/plants')
+    form = ReminderForm()
+    return render(request, 'reminder_form.html', {'form': form})
+

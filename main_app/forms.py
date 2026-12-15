@@ -18,3 +18,13 @@ class CareLogForm(forms.ModelForm):
                 format="%Y-%m-%dT%H:%M",
             ),
         }
+class ReminderForm(forms.ModelForm):        
+    class Meta:
+            model = Reminder
+            fields = ['rem_care_type', 'rem_date', 'rem_notes']
+            widgets = {
+                "rem_date": forms.DateTimeInput(
+                    attrs={"type": "datetime-local"},
+                    format="%Y-%m-%dT%H:%M",
+                ),
+            }
