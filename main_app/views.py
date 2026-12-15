@@ -77,3 +77,9 @@ def carelog_create(request, plant_id):
             return redirect('/plants')
     form = CareLogForm()
     return render(request, 'carelog_form.html', {'form': form})
+class CareLogListView(LoginRequiredMixin,ListView):
+    model=CareLog
+    template_name='Carelog_list.html'
+    context_object_name = 'carelog'
+    def get_queryset(self):
+        return CareLog.objects.filter(plant_name__owner=self.request.user)
