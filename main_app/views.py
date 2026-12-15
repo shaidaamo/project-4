@@ -107,11 +107,18 @@ def reminder_create(request, plant_id):
             reminder = form.save(commit=False)  
             reminder.plant_rem = plant  
             reminder.save() 
-            return redirect('/plants')
+            return redirect(f'/plants/{plant_id}/reminders')
     form = ReminderForm()
     return render(request, 'reminder_form.html', {'form': form})
 @login_required
 def reminder_list(request, plant_id):
     plant = Plant.objects.get(id=plant_id, owner=request.user)  
-    reminder = plant.reminders.all().order_by('rem_date')
+    reminder = plant.reminders.all().order_by('is_completed', 'rem_date')
     return render(request, 'reminder_list.html', {'plant': plant, 'reminder': reminder})
+@login_required
+def reminder_complete(request, plant_id, reminder_id):
+    reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
+    if request.method == 'POST':
+        reminder.is_completed = True
+        reminder.save()
+    return redirect(f'/plants/{plant_id}/reminders/')

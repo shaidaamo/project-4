@@ -11,6 +11,8 @@
         {% endif %}
         
         <a href="/plants/{{one_plant.id}}">See Details</a> 
+        {% empty %}
+        <p>No plants yet</p>
     {% endfor %}
 
 {% endblock content %}

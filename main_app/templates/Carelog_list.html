@@ -4,13 +4,9 @@
 {% block content %}
     <h1>{{plant.name}} CareLog History</h1>
     {% for one_carelog in carelog %}
-        <p> care type: {{one_carelog.care_type}}</p>
+        <p> care type: {{one_carelog.get_care_type_display}}</p>
         <p> care date: {{ one_carelog.care_date|date:"d M Y, H:i" }}</p>
-        {% if one_carelog.log_notes %}
-            <p> Notes: {{one_carelog.log_notes}}</p>
-            {% else %}
-            <p> Notes: - </p>
-        {% endif %}
+        <p>Notes: {{one_carelog.log_notes|default:"-"}}</p>
 
     <a href="/plants/{{plant.id}}/logs/{{one_carelog.id}}/edit">Edit Carelog</a>
 
@@ -18,6 +14,8 @@
         {% csrf_token %}
         <button>Delete</button>
     </form>       
+    {% empty %}
+        <p>No carelog yet</p>
     {% endfor %}
 
 {% endblock content %}
