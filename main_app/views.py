@@ -110,4 +110,8 @@ def reminder_create(request, plant_id):
             return redirect('/plants')
     form = ReminderForm()
     return render(request, 'reminder_form.html', {'form': form})
-
+@login_required
+def reminder_list(request, plant_id):
+    plant = Plant.objects.get(id=plant_id, owner=request.user)  
+    reminder = plant.reminders.all().order_by('rem_date')
+    return render(request, 'reminder_list.html', {'plant': plant, 'reminder': reminder})
