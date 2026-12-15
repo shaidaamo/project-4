@@ -8,3 +8,10 @@ class PlantForm(forms.ModelForm):
         widgets = {
             "date_added": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
+class CareLogForm(forms.ModelForm):
+    class Meta:
+            model=CareLog
+            fields=['plant_name','care_type','care_date','log_notes']
+            widgets = {
+                "care_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            }

@@ -1,11 +1,11 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render,get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Plant, Reminder, CareLog
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
-from .forms import PlantForm
+from .forms import PlantForm,CareLogForm
 
 def home(request):
     return render(request, 'home.html')
@@ -47,19 +47,33 @@ class PlantsListView(ListView):
     context_object_name = 'plants'
     def get_queryset(self):
         return Plant.objects.filter(owner=self.request.user)
-class PlantDetailView(DetailView):
+class PlantDetailView(LoginRequiredMixin, DetailView):
     model = Plant
     template_name = 'plant_details.html'
     context_object_name = 'plant'
     pk_url_kwarg = 'plant_id'    
-class PlantUpdateView(UpdateView):
+    
+class PlantUpdateView(LoginRequiredMixin,UpdateView):
     model = Plant
     template_name = 'plant_form.html'
     form_class = PlantForm
     success_url = "/plants/"
     pk_url_kwarg = 'plant_id' 
 
-class PlantDeleteView(DeleteView):
+class PlantDeleteView(LoginRequiredMixin,DeleteView):
     model= Plant
     success_url='/plants/'
     pk_url_kwarg='plant_id'    
+
+@login_required
+def carelog_create(request, plant_id):
+    plant = get_object_or_404(Plant, pk=plant_id, owner=request.user)
+    if request.method == 'POST':
+        form = CareLogForm(request.POST)
+        if form.is_valid():
+            carelog = form.save(commit=False)
+            carelog.plant_name = plant
+            carelog.save()
+            return redirect('/plants')
+    form = CareLogForm()
+    return render(request, 'carelog_form.html', {'form': form})

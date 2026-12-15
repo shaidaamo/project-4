@@ -38,5 +38,5 @@ class Reminder(models.Model):
         ]
     rem_care_type = models.CharField(max_length=20, choices=CARE_TYPES, default="water")
     rem_date = models.DateField()
-    rem_notes = models.CharField(blank=True)
+    rem_notes = models.TextField(blank=True)
     is_completed = models.BooleanField(default=False)
