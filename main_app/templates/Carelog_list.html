@@ -2,8 +2,7 @@
 
 
 {% block content %}
-    <h1>CareLog History</h1>
-    <h2>{{plant.name}}</h2>
+    <h1>{{plant.name}} CareLog History</h1>
     {% for one_carelog in carelog %}
         <p> care type: {{one_carelog.care_type}}</p>
         <p> care date: {{ one_carelog.care_date|date:"d M Y, H:i" }}</p>
