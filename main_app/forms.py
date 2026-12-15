@@ -10,8 +10,11 @@ class PlantForm(forms.ModelForm):
         }
 class CareLogForm(forms.ModelForm):
     class Meta:
-            model=CareLog
-            fields=['care_type','care_date','log_notes']
-            widgets = {
-                "care_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
-            }
+        model = CareLog
+        fields = ['care_type', 'care_date', 'log_notes']
+        widgets = {
+            "care_date": forms.DateTimeInput(
+                attrs={"type": "datetime-local"},
+                format="%Y-%m-%dT%H:%M",
+            ),
+        }

@@ -6,13 +6,19 @@
     <h2>{{plant.name}}</h2>
     {% for one_carelog in carelog %}
         <p> care type: {{one_carelog.care_type}}</p>
-        <p> care date: {{one_carelog.care_date}}</p>
+        <p> care date: {{ one_carelog.care_date|date:"d M Y, H:i" }}</p>
         {% if one_carelog.log_notes %}
             <p> Notes: {{one_carelog.log_notes}}</p>
             {% else %}
             <p> Notes: - </p>
         {% endif %}
 
+    <a href="/plants/{{plant.id}}/logs/{{one_carelog.id}}/edit">Edit Carelog</a>
+
+    <form method="post" action="/plants/{{plant.id}}/logs/{{one_carelog.id}}/delete/">
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>       
     {% endfor %}
 
 {% endblock content %}

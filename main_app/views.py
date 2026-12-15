@@ -74,11 +74,25 @@ def carelog_create(request, plant_id):
             carelog = form.save(commit=False)  
             carelog.plant_name = plant  
             carelog.save() 
-            return redirect('/plants')
+            return redirect(f'/plants/{plant_id}/logs/')
     form = CareLogForm()
     return render(request, 'carelog_form.html', {'form': form})
 @login_required
 def carelog_list(request, plant_id):
     plant = Plant.objects.get(id=plant_id, owner=request.user)  
-    carelog = plant.care_logs.all()
+    carelog = plant.care_logs.all().order_by('-care_date', '-id')
     return render(request, 'carelog_list.html', {'plant': plant, 'carelog': carelog})
+@login_required
+def carelog_update(request, plant_id, log_id):
+    carelog = CareLog.objects.get(id=log_id, plant_name_id=plant_id, plant_name__owner=request.user)
+    if request.method == 'POST':
+        form = CareLogForm(request.POST, instance=carelog)  
+        if form.is_valid(): 
+            carelog = form.save()  
+            return redirect(f'/plants/{plant_id}/logs/')
+    form = CareLogForm(instance=carelog)  
+    return render(request, 'carelog_form.html', {'form': form})
+def delete_carelog(request, plant_id, log_id):
+    carelog = CareLog.objects.get(id=log_id, plant_name_id=plant_id, plant_name__owner=request.user)
+    carelog.delete()
+    return redirect(f'/plants/{plant_id}/logs/')

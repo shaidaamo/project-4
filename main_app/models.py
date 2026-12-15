@@ -25,7 +25,7 @@ class CareLog(models.Model):
         ("repot", "Repotting"),
     ]
     care_type = models.CharField(max_length=20, choices=CARE_TYPES, default="water")
-    care_date = models.DateField()
+    care_date = models.DateTimeField()
     log_notes = models.TextField(blank=True)
 
 class Reminder(models.Model):
@@ -37,6 +37,6 @@ class Reminder(models.Model):
             ("repot", "Repotting"),
         ]
     rem_care_type = models.CharField(max_length=20, choices=CARE_TYPES, default="water")
-    rem_date = models.DateField()
+    rem_date = models.DateTimeField()
     rem_notes = models.TextField(blank=True)
     is_completed = models.BooleanField(default=False)
