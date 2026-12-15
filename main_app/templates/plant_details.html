@@ -14,7 +14,7 @@
     {% if plant.notes %}
     <p>notes: {{plant.notes}}</p>
     {% endif %}
-    
+    <a href="/plants/{{plant.id}}/logs">CareLogs</a>
     <a href="/plants/{{plant.id}}/edit">Edit plant</a>
 
     <form method="post" action="/plants/{{plant.id}}/delete/">
