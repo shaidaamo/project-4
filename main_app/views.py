@@ -35,7 +35,7 @@ def dashboard(request):
     reminders = Reminder.objects.filter(plant_rem__owner=request.user, is_completed=False)
     overdue = reminders.filter(rem_date__lt=now)
     due_today = reminders.filter(rem_date__date=today, rem_date__gte=now)
-    return render(request, 'dashboard.html',{'overdue': overdue,'due_today': due_today,})
+    return render(request, 'dashboard.html',{'overdue': overdue,'due_today': due_today})
 
 class PlantCreate(LoginRequiredMixin, CreateView):
     model = Plant
