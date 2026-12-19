@@ -3,7 +3,7 @@
 {% block content %}
     <h1>Upcoming Reminders</h1>
     {% for one_reminder in reminder %}
-        <p>Care type: {{one_reminder.get_rem_care_type_display}}</p>
+        <p>Care type: {{one_reminder.rem_care_type}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
 

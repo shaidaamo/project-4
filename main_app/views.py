@@ -5,7 +5,8 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Plant, Reminder, CareLog
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
-from .forms import PlantForm,CareLogForm, ReminderForm
+from .forms import PlantForm,CareLogForm, ReminderForm, ReminderUpdateForm
+from django.utils import timezone
 
 def home(request):
     return render(request, 'home.html')
@@ -29,7 +30,12 @@ def signup(request):
 
 @login_required
 def dashboard(request):
-    return render(request, 'dashboard.html')
+    now = timezone.now()
+    today = timezone.localdate()
+    reminders = Reminder.objects.filter(plant_rem__owner=request.user, is_completed=False)
+    overdue = reminders.filter(rem_date__lt=now)
+    due_today = reminders.filter(rem_date__date=today, rem_date__gte=now)
+    return render(request, 'dashboard.html',{'overdue': overdue,'due_today': due_today,})
 
 class PlantCreate(LoginRequiredMixin, CreateView):
     model = Plant
@@ -126,11 +132,11 @@ def reminder_complete(request, plant_id, reminder_id):
 def reminder_update(request, plant_id, reminder_id):
     reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
     if request.method == 'POST':
-        form = ReminderForm(request.POST, instance=reminder)  
+        form = ReminderUpdateForm(request.POST, instance=reminder)  
         if form.is_valid(): 
             reminder = form.save()  
             return redirect(f'/plants/{plant_id}/reminders/')
-    form = ReminderForm(instance=reminder)  
+    form = ReminderUpdateForm(instance=reminder)  
     return render(request, 'reminder_form.html', {'form': form})
 @login_required
 def delete_reminder(request, plant_id, reminder_id):

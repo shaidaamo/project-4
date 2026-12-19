@@ -28,3 +28,6 @@ class ReminderForm(forms.ModelForm):
                     format="%Y-%m-%dT%H:%M",
                 ),
             }
+class ReminderUpdateForm(ReminderForm):
+    class Meta(ReminderForm.Meta):
+        fields = ['rem_care_type', 'rem_date', 'rem_notes', 'is_completed']            

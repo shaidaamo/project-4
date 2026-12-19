@@ -31,10 +31,10 @@ class CareLog(models.Model):
 class Reminder(models.Model):
     plant_rem = models.ForeignKey(Plant,on_delete=models.CASCADE, related_name="reminders")
     CARE_TYPES = [
-            ("water", "Watering"),
-            ("fertilize", "Fertilizing"),
-            ("prune", "Pruning"),
-            ("repot", "Repotting"),
+            ("Watering", "Watering"),
+            ("Fertilizing", "Fertilizing"),
+            ("Pruning", "Pruning"),
+            ("Repotting", "Repotting"),
         ]
     rem_care_type = models.CharField(max_length=20, choices=CARE_TYPES, default="water")
     rem_date = models.DateTimeField()

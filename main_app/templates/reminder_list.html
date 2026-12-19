@@ -6,16 +6,16 @@
     <h2>{{plant.name}}</h2>
     
     {% for one_reminder in reminder %}
-        <p>Care type: {{one_reminder.get_rem_care_type_display}}</p>
+        <p>Care type: {{one_reminder.rem_care_type}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
 
         {% if one_reminder.is_completed %}
-            <p>Done ✅</p>
+            <p>✅</p>
         {% else %}
             <form method="post" action="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/complete/">
                 {% csrf_token %}
-                <button>Mark as done</button>
+                <button>Mark as Finished</button>
             </form>
         {% endif %}
 
