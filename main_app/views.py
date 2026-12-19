@@ -145,5 +145,7 @@ def delete_reminder(request, plant_id, reminder_id):
     return redirect(f'/plants/{plant_id}/reminders/')
 @login_required
 def upcoming_reminders(request):
+    now = timezone.now()
     reminder = Reminder.objects.filter(plant_rem__owner=request.user,is_completed=False).order_by('rem_date')
-    return render(request, 'upcoming_reminders.html', {'reminder': reminder})
+    overdue = reminder.filter(rem_date__gte=now)
+    return render(request, 'upcoming_reminders.html', {'reminder': overdue})

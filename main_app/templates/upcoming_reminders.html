@@ -8,11 +8,11 @@
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
 
         {% if one_reminder.is_completed %}
-            <p>Done ✅</p>
+            <p> ✅</p>
         {% else %}
             <form method="post" action="/plants/{{one_reminder.plant_rem.id}}/reminders/{{one_reminder.id}}/complete/">
                 {% csrf_token %}
-                <button>Mark as done</button>
+                <button>Mark as Finished</button>
             </form>
         {% endif %}
 
