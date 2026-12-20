@@ -124,9 +124,15 @@ def reminder_list(request, plant_id):
 @login_required
 def reminder_complete(request, plant_id, reminder_id):
     reminder = Reminder.objects.get(id=reminder_id, plant_rem_id=plant_id, plant_rem__owner=request.user)
-    if request.method == 'POST':
+    if request.method == 'POST'and not reminder.is_completed:
         reminder.is_completed = True
         reminder.save()
+        CareLog.objects.create(
+            plant_name=reminder.plant_rem,
+            care_type=reminder.rem_care_type,
+            care_date=timezone.now(),
+            log_notes=reminder.rem_notes,
+        )
     return redirect(f'/plants/{plant_id}/reminders/')
 @login_required
 def reminder_update(request, plant_id, reminder_id):

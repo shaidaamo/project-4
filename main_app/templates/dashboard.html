@@ -3,7 +3,7 @@
     <h1>Welcome {{ user.username }}!</h1>
     {% if overdue or due_today %}
     {% for one in overdue  %}
-        <p>Overdue Care : {{one.rem_care_type}} for {{one.plant_rem.name}} was scheduled at : {{ one.rem_date|date:"d M, H:i" }} </p>
+        <p>Overdue Care : {{one.rem_care_type}} for {{one.plant_rem.name}} was scheduled at : {{ one.rem_date|date:"d M Y, H:i" }} </p>
         <form method="post" action="/plants/{{one.plant_rem.id}}/reminders/{{one.id}}/complete/">
                 {% csrf_token %}
                 <button>Mark as Finished</button>
