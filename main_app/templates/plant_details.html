@@ -3,10 +3,10 @@
 
 {% block content %}
     <h1>Plant Details</h1>
-    <div class="card">
+    
     <p>Name: {{plant.name}} </p>
     {% if plant.photo %}
-        <img src="{{ plant.photo.url }}" width="200">
+        <img class="detail-photo" src="{{ plant.photo.url }}" width="200">
     {% endif %}
     <p>species: {{plant.species}}</p>
     <p>date added:  {{plant.date_added}}</p>
@@ -14,13 +14,14 @@
     {% if plant.notes %}
     <p>notes: {{plant.notes}}</p>
     {% endif %}
+    <div class="actions">
     <a href="/plants/{{plant.id}}/logs">CareLogs</a>
     <a href="/plants/{{plant.id}}/edit">Edit plant</a>
     <a href="/plants/{{plant.id}}/reminders">Reminders</a>
 
     <form method="post" action="/plants/{{plant.id}}/delete/">
         {% csrf_token %}
-        <button>Delete plant</button>
+        <button class="btn-danger">Delete plant</button>
     </form>
 </div>
 {% endblock content %}

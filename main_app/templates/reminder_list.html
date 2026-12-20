@@ -6,6 +6,7 @@
     <h2>{{plant.name}}</h2>
     
     {% for one_reminder in reminder %}
+        <div class="item">
         <p>Care type: {{one_reminder.rem_care_type}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
@@ -13,20 +14,23 @@
         {% if one_reminder.is_completed %}
             <p>✅</p>
         {% else %}
+            <div class="actions">
             <form method="post" action="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/complete/">
                 {% csrf_token %}
-                <button>Mark as Finished</button>
+                <button class="btn">Mark as Finished</button>
             </form>
         {% endif %}
 
-        <a href="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/edit/">Edit reminder</a>
+        <a class="btn btn-brown" href="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/edit/">Edit reminder</a>
 
         <form method="post" action="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/delete/">
             {% csrf_token %}
-            <button>Delete</button>
+            <button class="btn-danger">Delete</button>
         </form>
+    </div>
     {% empty %}
         <p>No reminders yet</p>
+    </div>
     {% endfor %}
 
    

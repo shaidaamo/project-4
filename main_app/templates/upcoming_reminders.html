@@ -3,6 +3,7 @@
 {% block content %}
     <h1>Upcoming Reminders</h1>
     {% for one_reminder in reminder %}
+        <div class="item">
         <p>Care type: {{one_reminder.rem_care_type}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
@@ -10,14 +11,17 @@
         {% if one_reminder.is_completed %}
             <p> ✅</p>
         {% else %}
+        <div class="actions">
             <form method="post" action="/plants/{{one_reminder.plant_rem.id}}/reminders/{{one_reminder.id}}/complete/">
                 {% csrf_token %}
-                <button>Mark as Finished</button>
+                <button class="btn">Mark as Finished</button>
             </form>
+        </div>
         {% endif %}
 
     {% empty %}
         <p>No Upcoming reminders yet</p>
+        </div>
     {% endfor %}
 
 {% endblock content %}
