@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+:root {
+    --green: #2E7D32;
+    --green-dark: #1F5A23;
+    --light-green: #F1F8EC;
+    --mint: #DDEFD3;
+    --brown: #6B4A2F;
+    --light-brown: #F3E7D6;
+    --border: #D9C9B0;
+    --text: #3E2C1C;
+}
+body {
+    font-family: "Bodoni Moda", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: bold;
+    background-image: linear-gradient( rgba(232, 231, 229, 0.491),rgba(232, 231, 229, 0.491)), url('background.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover ;
+    color: var(--text);
+    margin: 0;
+}
