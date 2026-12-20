@@ -3,7 +3,9 @@
 
 {% block content %}
     <h1>{{plant.name}} CareLog History</h1>
-    <a class="btn btn-add" href="/plants/{{plant.id}}/logs/create">+ Add A Carelog</a>
+    <div class="add-bar">
+    <a class="btn btn-add" href="/plants/{{ plant.id }}/logs/create/">+ Add A Carelog</a>
+    </div>
     {% for one_carelog in carelog %}
      <div class="item">
         <p> care type: {{one_carelog.care_type}}</p>
@@ -19,7 +21,7 @@
 </div>
 </div>
     {% empty %}
-        <p>No carelog yet</p>
+        <p class="empty-message">There is No Carelogs yet!</p>
 
     {% endfor %}
 

@@ -2,26 +2,30 @@
 
 
 {% block content %}
-    <h1>Plant Details</h1>
+    <h1>{{ plant.name }}</h1>
+    <div class="plant-detail">
     
-    <p>Name: {{plant.name}} </p>
     {% if plant.photo %}
         <img class="detail-photo" src="{{ plant.photo.url }}" width="200">
     {% endif %}
-    <p>species: {{plant.species}}</p>
-    <p>date added:  {{plant.date_added}}</p>
+    <div class="plant-info">
+        <p><span class="label">Species</span> {{ plant.species|default:"-" }}</p>
+        <p><span class="label">Date added</span> {{ plant.date_added|date:"d M Y" }}</p>
+
 
     {% if plant.notes %}
-    <p>notes: {{plant.notes}}</p>
+    <p><span class="label">Notes</span> {{ plant.notes }}</p>
     {% endif %}
     <div class="actions">
-    <a href="/plants/{{plant.id}}/logs">CareLogs</a>
-    <a href="/plants/{{plant.id}}/edit">Edit plant</a>
-    <a href="/plants/{{plant.id}}/reminders">Reminders</a>
+    <a class="btn" href="/plants/{{ plant.id }}/logs/">CareLogs</a>
+    <a class="btn btn-light" href="/plants/{{ plant.id }}/reminders/">Reminders</a>
+    <a class="btn btn-brown" href="/plants/{{ plant.id }}/edit/">Edit plant</a>
+
+    
 
     <form method="post" action="/plants/{{plant.id}}/delete/">
         {% csrf_token %}
         <button class="btn-danger">Delete plant</button>
     </form>
-</div>
+</div></div></div>
 {% endblock content %}

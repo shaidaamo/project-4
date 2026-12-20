@@ -7,7 +7,7 @@
              <p>Overdue : {{one.rem_care_type}} for {{one.plant_rem.name}} was scheduled at : {{ one.rem_date|date:"d M Y, H:i" }} </p>
         <form method="post" action="/plants/{{one.plant_rem.id}}/reminders/{{one.id}}/complete/">
                 {% csrf_token %}
-                <button class="btn">Mark as Finished</button>
+                <button class="btn btn-danger">Mark as Finished</button>
             </form>
         </div>
     {% endfor %}
@@ -22,7 +22,7 @@
     {% endfor %}
 
     {% else %}
-    <p>No due reminders. Your plants are all good!</p>
+    <p class="empty-message">No due reminders. Your plants are all good!</p>
     {% endif %}
 <h1>Your Plants</h1>
 

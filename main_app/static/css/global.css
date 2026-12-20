@@ -225,3 +225,89 @@ form p {
 .btn-add:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+.notice-overdue {
+    background: rgb(239, 184, 184);
+    border: 1px solid #B08B5E;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    color: #7E2B1F;
+}
+.notice-today {
+    background: var(--mint);
+    border: 1px solid #7DB36B;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+.detail-photo {
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.plant-detail {
+    display: flex;
+    gap: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.plant-detail .detail-photo {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.plant-info {
+    flex: 1;
+    min-width: 220px;
+}
+
+.plant-info .label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brown);
+}
+
+.plant-info p {
+    margin: 0 0 14px;
+    font-size: 17px;
+}
+.btn-light {
+    background: var(--mint);
+    color: var(--green-dark);
+}
+.btn-light:hover {
+    background: #C8E6B8;
+}
+button, .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+}
+button:hover, .btn:hover {
+    transform: translateY(-1px);
+}
+button:active, .btn:active {
+    transform: translateY(0);
+}
+.empty-message {
+    text-align: center;
+    color: var(--brown);
+    background: white;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    font-size: 16px;
+}
