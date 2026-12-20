@@ -2,19 +2,19 @@
 
 {% block content %}
     {% if form.instance.id %}
-    <h1>Edit Plant</h1>
+    <h1 class="form-box" >Edit Plant</h1>
     {% else %}
-    <h1>Create Plant</h1>
+    <h1 class="form-box">Add A Plant</h1>
     {% endif %}
 
-    <form method="post" enctype="multipart/form-data">
+    <form class="form-box" method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{form}}
 
         {% if form.instance.id %}
             <button>Edit Plant</button>
         {% else %}
-            <button>Create Plant</button>
+            <button>Add Plant</button>
         {% endif %}
     </form>
 {% endblock content %}

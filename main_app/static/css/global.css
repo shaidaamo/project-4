@@ -30,6 +30,7 @@ body {
 
 h1 { 
     color: var(--green); 
+    text-align: center;
 }
 h2, h3 {
     color: var(--brown); 
@@ -93,4 +94,45 @@ button:hover, .btn:hover {
 }
 .btn-danger:hover {
     background: #7E2B1F; 
+}
+input, textarea, select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 14px;
+    background: white;
+    margin: 4px 0;
+}
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--green); 
+}
+form p { 
+    margin: 10px 0; 
+}
+.form-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--green);
+    border-radius: 12px;
+    padding: 20px 24px;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    color: var(--brown);
+    margin-top: 10px;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-box button {
+    margin-top: 14px;
 }
