@@ -46,6 +46,15 @@ nav {
     gap: 18px;
     flex-wrap: wrap;
 }
+nav .logout {
+    margin-left: auto;
+}
+nav .logout button {
+    background: var(--brown);
+}
+nav .logout button:hover {
+    background: #4E3522;
+}
 nav a {
     color: var(--brown); text-decoration: none; font-weight: bold; 
 }
@@ -55,4 +64,33 @@ nav a:hover {
 nav form {
     margin: 0; 
 }
-
+button, .btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: "Bodoni Moda", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: bold;
+}
+button:hover, .btn:hover {
+    background: var(--green-dark); 
+}
+.btn-brown {
+    background: var(--brown); 
+}
+.btn-brown:hover { 
+    background: #4E3522; 
+}
+.btn-danger { 
+    background: #A33A2A; 
+}
+.btn-danger:hover {
+    background: #7E2B1F; 
+}
