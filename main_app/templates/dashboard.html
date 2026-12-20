@@ -29,11 +29,11 @@
         <div class="card-grid">
     {% for one_plant in plants %}
         <div class="card">
-        <h2>{{one_plant.name}}</h2>
+        
         {% if one_plant.photo %}
             <img src="{{ one_plant.photo.url }}" width="200">
         {% endif %}
-        
+        <h3>{{one_plant.name}}</h3>
         <a class="btn" href="/plants/{{one_plant.id}}">See Details</a> 
         </div>
         {% empty %}

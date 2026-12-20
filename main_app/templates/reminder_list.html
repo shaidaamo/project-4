@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1>Reminders</h1>
-     <a href="/plants/{{plant.id}}/reminders/create/">Add reminder</a>
-    <h2>{{plant.name}}</h2>
+    <h1>Reminders for : {{plant.name}}</h1>
+    <div class="add-bar">
+    <a class="btn btn-add" href="/plants/{{ plant.id }}/reminders/create/">+ Add reminder</a>
+    </div>
+    
     
     {% for one_reminder in reminder %}
         <div class="item">
@@ -27,10 +29,9 @@
             {% csrf_token %}
             <button class="btn-danger">Delete</button>
         </form>
-    </div>
+    </div></div>
     {% empty %}
         <p>No reminders yet</p>
-    </div>
     {% endfor %}
 
    

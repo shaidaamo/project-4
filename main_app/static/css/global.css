@@ -40,7 +40,19 @@ h1 {
     text-align: center;
 }
 
-h2, h3 {
+h2{
+    color: var(--green);
+    background: rgba(255, 255, 255, 0.9);
+    display: block;
+    width: fit-content;
+    margin: 20px auto 10px;
+    padding: 6px 20px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--green-dark);
+    text-align: center;
+    font-size: 25px;
+}
+h3 {
     color: var(--brown);
 }
 a {
@@ -87,6 +99,7 @@ button, .btn {
     font-optical-sizing: auto;
     font-style: normal;
     font-weight: bold;
+    margin-top: 5px;
 }
 button:hover, .btn:hover {
     background: var(--green-dark); 
@@ -144,6 +157,19 @@ form p {
     width: 100%;
     box-sizing: border-box;
 }
+.form-box input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0 8px 0 0;
+    vertical-align: middle;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+.form-box p:has(input[type="checkbox"]) label {
+    display: inline-block;
+    margin-top: 0;
+    cursor: pointer;
+}
 
 .form-box button {
     margin-top: 14px;
@@ -168,4 +194,34 @@ form p {
 }
 .card h3 { 
     margin: 8px 0; font-size: 16px;
+}
+.item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+.item p { margin: 6px 0; }
+.actions { 
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; 
+}
+.actions form {
+    margin: 0; 
+}
+.add-bar {
+    text-align: center;
+    margin: 10px 0 20px;
+}
+
+.btn-add {
+    font-size: 16px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}
+
+.btn-add:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
