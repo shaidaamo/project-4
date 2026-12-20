@@ -32,9 +32,27 @@ h1 {
     color: var(--green); 
 }
 h2, h3 {
-     color: var(--brown); 
+    color: var(--brown); 
 }
 a {
-     color: var(--green); 
+    color: var(--green); 
+}
+nav {
+    background: white;
+    border-bottom: 3px solid var(--brown);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+nav a {
+    color: var(--brown); text-decoration: none; font-weight: bold; 
+}
+nav a:hover {
+    color: var(--green); 
+}
+nav form {
+    margin: 0; 
 }
 
