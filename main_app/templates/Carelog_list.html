@@ -2,9 +2,9 @@
 
 
 {% block content %}
-    <h1>{{plant.name}} CareLog History</h1>
+    <h1>{{plant.name}} Care Log History</h1>
     <div class="add-bar">
-    <a class="btn btn-add" href="/plants/{{ plant.id }}/logs/create/">+ Add A Carelog</a>
+    <a class="btn btn-add" href="/plants/{{ plant.id }}/logs/create/">+ Add A Care log</a>
     </div>
     {% for one_carelog in carelog %}
      <div class="item">
@@ -12,7 +12,7 @@
         <p> care date: {{ one_carelog.care_date|date:"d M Y, H:i" }}</p>
         <p>Notes: {{one_carelog.log_notes|default:"-"}}</p>
  <div class="actions">
-    <a class="btn btn-brown" href="/plants/{{plant.id}}/logs/{{one_carelog.id}}/edit">Edit Carelog</a>
+    <a class="btn btn-brown" href="/plants/{{plant.id}}/logs/{{one_carelog.id}}/edit">Edit Care log</a>
 
     <form method="post" action="/plants/{{plant.id}}/logs/{{one_carelog.id}}/delete/">
         {% csrf_token %}
@@ -21,7 +21,7 @@
 </div>
 </div>
     {% empty %}
-        <p class="empty-message">There is No Carelogs yet!</p>
+        <p class="empty-message">There is No Care logs yet!</p>
 
     {% endfor %}
 

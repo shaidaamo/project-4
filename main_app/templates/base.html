@@ -12,8 +12,8 @@
         <nav>
             {% if user.is_authenticated%}
                 <a href="/dashboard">Dashboard</a>
-                 <a href="/plants">all plants</a>
-                  <a href="/plants/create">add a plant</a>
+                 <a href="/plants">All Plants</a>
+                  <a href="/plants/create">Add A New Plant</a>
                   <a href="/reminders/">Upcoming Reminders</a>
                 <form class="logout" action="/auth/logout/" method="post">
                     {% csrf_token %}

@@ -12,11 +12,11 @@
         <p>Care type: {{one_reminder.rem_care_type}}</p>
         <p>Reminder date: {{one_reminder.rem_date|date:"d M Y, H:i"}}</p>
         <p>Notes: {{one_reminder.rem_notes|default:"-"}}</p>
-
+        <div class="actions">
         {% if one_reminder.is_completed %}
             <p>✅</p>
         {% else %}
-            <div class="actions">
+           
             <form method="post" action="/plants/{{plant.id}}/reminders/{{one_reminder.id}}/complete/">
                 {% csrf_token %}
                 <button class="btn">Mark as Finished</button>

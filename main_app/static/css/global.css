@@ -77,10 +77,16 @@ nav .logout button:hover {
     background: #4E3522;
 }
 nav a {
-    color: var(--brown); text-decoration: none; font-weight: bold; 
+    color: var(--brown);
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease; 
 }
 nav a:hover {
-    color: var(--green); 
+    color: var(--green);
+    transform: translateY(-3px); 
 }
 nav form {
     margin: 0; 
@@ -184,6 +190,11 @@ form p {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
 }
 .card-grid .card { text-align: center; }
 .card img {
@@ -254,19 +265,30 @@ form p {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 20px;
-    flex-wrap: wrap;
+    margin: 0 auto;   
 }
 
 .plant-detail .detail-photo {
-    width: 280px;
+    width: 240px;
     height: 280px;
     object-fit: cover;
     border-radius: 12px;
+    flex-shrink: 0;
 }
 
 .plant-info {
     flex: 1;
-    min-width: 220px;
+    min-width: 0;
+    min-height: 280px;     
+    display: flex;
+    flex-direction: column;
+}
+.info-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 60px;
 }
 
 .plant-info .label {
