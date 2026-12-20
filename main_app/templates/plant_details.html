@@ -3,7 +3,7 @@
 
 {% block content %}
     <h1>Plant Details</h1>
-
+    <div class="card">
     <p>Name: {{plant.name}} </p>
     {% if plant.photo %}
         <img src="{{ plant.photo.url }}" width="200">
@@ -22,5 +22,5 @@
         {% csrf_token %}
         <button>Delete plant</button>
     </form>
-
+</div>
 {% endblock content %}

@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 
-
 {% block content %}
     <h1>Plant List</h1>
 
-    {% for one_plant in plants %}
-        <h2>{{one_plant.name}}</h2>
-        {% if one_plant.photo %}
-            <img src="{{ one_plant.photo.url }}" width="200">
-        {% endif %}
-        
-        <a href="/plants/{{one_plant.id}}">See Details</a> 
+    <div class="card-grid">
+        {% for plant in plants %}
+            <div class="card">
+                {% if plant.photo %}
+                    <img src="{{ plant.photo.url }}" alt="{{ plant.name }}">
+                {% endif %}
+                <h3>{{ plant.name }}</h3>
+                <a class="btn" href="/plants/{{ plant.id }}">See Details</a>
+            </div>
         {% empty %}
-        <p>No plants yet</p>
-    {% endfor %}
-
+            <p>No plants yet.</p>
+        {% endfor %}
+    </div>
 {% endblock content %}
