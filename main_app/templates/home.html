@@ -1,4 +1,46 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
 {% block content %}
-    <h1>Homepage</h1>
-{% endblock %}
+    <div class="plant">
+        <p id='pp'>The Plant Diary</p>
+        <p>Never forget to water your plants again. Track their care, set reminders and keep a history of everything you do !</p>
+
+        {% if user.is_authenticated %}
+            <a class="btn btn-add" href="/dashboard/">Go to my dashboard</a>
+        {% else %}
+            <a class="btn btn-add" href="/signup/">Get started, Sign Up!</a>
+            <a class="btn btn-light btn-add" href="/auth/login/">Log in</a>
+        {% endif %}
+    </div>
+
+    <h2>What you can do</h2>
+    <div class="feature-grid">
+        <div class="card">
+            <h3>Keep your plants</h3>
+            <p>Add each plant with a photo, species and notes</p>
+        </div>
+        <div class="card">
+            <h3>Set reminders</h3>
+            <p>Get overdue and due-today notices on your dashboard</p>
+        </div>
+        <div class="card">
+            <h3>Care history</h3>
+            <p>Every watering, pruning and repotting is saved automatically</p>
+        </div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="steps">
+        <div class="step"><span>1</span> Create an account</div>
+        <div class="step"><span>2</span> Add your plants</div>
+        <div class="step"><span>3</span> Set a reminder</div>
+        <div class="step"><span>4</span> Mark it done, and it joins your care history</div>
+    </div>
+
+    <h2>Quick care tips</h2>
+    <div class="item">
+        <p> 1. Water when the top of the soil feels dry, not on a fixed schedule.</p>
+        <p> 2. Most cacti love bright light, but rotate them so they grow evenly.</p>
+        <p> 3. Always use a pot with drainage holes.</p>
+    </div>
+{% endblock content %}

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Welcome {{ user.username }}!</h1>
+    <h1>Reminders for {{ user.username }}</h1>
     {% if overdue or due_today %}
     {% for one in overdue  %}
         <div class="notice-overdue">
