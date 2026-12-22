@@ -133,6 +133,7 @@ input, textarea, select {
     font-optical-sizing: auto;
     font-style: normal;
     font-weight: bold;
+    color: #1F5A23;
 }
 input:focus, textarea:focus, select:focus {
     outline: 2px solid var(--green); 
@@ -162,6 +163,7 @@ form p {
 .form-box select {
     width: 100%;
     box-sizing: border-box;
+    color: #1F5A23;
 }
 .form-box input[type="checkbox"] {
     width: 20px;
@@ -400,4 +402,29 @@ button:active, .btn:active {
 #pp{
     font-size: 40px;
     font-weight: bold;
+}
+.search-bar {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: #1F5A23;
+}
+
+.small {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.card .species {
+    color: var(--brown);
+    min-height: 18px;
 }
