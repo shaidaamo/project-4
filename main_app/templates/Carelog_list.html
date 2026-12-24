@@ -4,7 +4,7 @@
 {% block content %}
     <h1>{{plant.name}} Care Log History</h1>
     <div class="add-bar">
-    <a class="btn btn-add" href="/plants/{{ plant.id }}/logs/create/">+ Add A Care log</a>
+    <a class="btn btn-add" href="/plants/{{ plant.id }}/logs/create">+ Add A Care log</a>
     </div>
     {% for one_carelog in carelog %}
      <div class="item">
